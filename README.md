@@ -2,7 +2,7 @@
 
 **A playable introduction to the generalized matching law**, written for BCBAs®, graduate students in behavior analysis, and the supervisors and instructors who train them.
 
-**▶ Play it here:** https://dreedsyr.github.io/matching-game/ 
+**▶ Play it here:** https://dreed-ibrinc.github.io/matching-game/ 
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25060129.svg)](https://doi.org/10.5281/zenodo.25060129)
 
