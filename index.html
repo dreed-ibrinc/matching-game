@@ -716,7 +716,7 @@
   <div class="continue-row"><button class="continue" id="cont6a" data-pnext disabled>Hand me the sliders →</button></div>
   </div>
   <div class="page">
-  <p>Start with one dimension: <b>rate</b>—how often attention follows each behavior. One catch from real practice: you have at most <b>60 deliverable attention events per hour</b>, so raising one side costs the other.</p>
+  <p>Start with one dimension: <b>rate</b>—how often attention follows each behavior. One catch from real practice: you have at most <b>60 deliverable attention events per hour</b>, so raising one side costs the other. The safety floor is now <b>10/hr</b>.</p>
   <div class="card">
     <div class="ctl"><label for="aggR">attention following <b style="color:var(--s2)">skin-picking</b> (per hr)</label><input type="range" id="aggR" min="0" max="60" step="1" value="40"><output id="aggROut">40</output></div>
     <div class="ctl"><label for="mandR">attention following <b style="color:var(--s1)">appropriate bids</b> (per hr)</label><input type="range" id="mandR" min="1" max="60" step="1" value="8"><output id="mandROut">8</output></div>
@@ -863,7 +863,7 @@
   <div class="page">
   <h3>What's simplified here (fidelity ledger)</h3>
   <ul class="footnote">
-    <li>Jay is fictional and “smiles” stand in for points; the schedules, changeover delay, and analyses follow the lab procedures (Klapes et al., 2020), compressed from eleven conc RI RI pairs over ~37 min to two rounds of 60/45 s. One visible departure: our changeover delay locks both buttons for 1.5 s, where the lab COD lets responding continue and merely withholds reinforcement after a switch.</li>
+    <li>Jay is fictional and “smiles” stand in for points; the schedules, changeover delay, and analyses follow the lab procedures (Klapes et al., 2020), compressed from nine conc RI RI pairs over ~37 min to two rounds of 60/45 s. One visible departure: our changeover delay locks both buttons for 1.5 s, where the lab COD lets responding continue and merely withholds reinforcement after a switch.</li>
     <li>The “digital twin” extrapolates a GME responder (s ≈ 0.67, your observed bias)—a model of you, not a measurement of you—and the fitted line in Ch. 3 mixes both.</li>
     <li>Ch. 5 simulates the Davison–Jenkins (1985) discriminability model with d chosen to reproduce Madden &amp; Perone's (1999) qualitative result; their study had 3 participants, months of sessions, and stability criteria.</li>
     <li>Jay in Ch. 7 is a GME agent with fixed s = 0.8 and textbook parameter mappings (hyperbolic delay discounting, effort → bias); real clients require real functional assessment.</li>
@@ -882,11 +882,12 @@
     <p>Critchfield, T. S., &amp; Reed, D. D. (2009). What are we doing when we translate from quantitative models? <i>The Behavior Analyst, 32</i>, 339–362.</p>
     <p>Davison, M., &amp; Jenkins, P. E. (1985). Stimulus discriminability, contingency discriminability, and schedule performance. <i>Animal Learning &amp; Behavior, 13</i>, 77–84.</p>
     <p>Herrnstein, R. J. (1961). Relative and absolute strength of response as a function of frequency of reinforcement. <i>JEAB, 4</i>, 267–272.</p>
-    <p>Klapes, B., Calvin, O. L., &amp; McDowell, J. J (2020). A discriminated rapid-acquisition laboratory procedure for human continuous choice. <i>JEAB, 114</i>, 1–18.</p>
+    <p>Klapes, B., Calvin, O. L., &amp; McDowell, J. J. (2020). A discriminated rapid-acquisition laboratory procedure for human continuous choice. <i>JEAB, 114</i>, 142–159.</p>
     <p>Kollins, S. H., Newland, M. C., &amp; Critchfield, T. S. (1997). Human sensitivity to reinforcement in operant choice: How much do consequences matter? <i>Psychonomic Bulletin &amp; Review, 4</i>, 208–220.</p>
     <p>Kronfli, F. R., Lloveras, L. A., &amp; Vollmer, T. R. (2021). Applications of the matching law to observe shifts in problem behavior: A proof-of-concept study. <i>Behavioral Interventions, 36</i>, 764–777.</p>
     <p>Madden, G. J., &amp; Perone, M. (1999). Human sensitivity to concurrent schedules of reinforcement: Effects of observing schedule-correlated stimuli. <i>JEAB, 71</i>, 303–318.</p>
     <p>Neef, N. A., Mace, F. C., Shea, M. C., &amp; Shade, D. (1992). Effects of reinforcer rate and reinforcer quality on time allocation. <i>JABA, 25</i>, 691–699.</p>
+    <p>Neef, N. A., Shade, D., &amp; Miller, M. S. (1994). Assessing influential dimensions of reinforcers on choice in students with serious emotional disturbance. <i>JABA, 27</i>, 575–583.</p>
     <p>Reed, D. D. (2009). Using Microsoft Office Excel 2007 to conduct generalized matching analyses. <i>JABA, 42</i>, 867–875.</p>
     <p>Reed, D. D., &amp; Kaplan, B. A. (2011). The matching law: A tutorial for practitioners. <i>Behavior Analysis in Practice, 4</i>(2), 15–24.</p>
     <p>Reed, D. D., &amp; Martens, B. K. (2008). Sensitivity and bias under conditions of equal and unequal academic difficulty. <i>JABA, 41</i>, 39–52.</p>
@@ -923,7 +924,7 @@ function ols(xs, ys){
 /* store for everything the reader generates */
 const store = { rounds: [], conditions: [] };  // conditions: {x, y, src, label} in log10 units
 store.pred = {};                     // predictions by key
-store.learn = { mcFirst:{}, taFirst:{}, predHits:0, predTotal:0, challenges:0 };
+store.learn = { mcFirst:{}, taFirst:{}, taRetry:{}, predHits:0, predTotal:0, challenges:0 };
 store.responses = [];                // raw log of every instructional response, incl. incorrect attempts
 store.t0 = Date.now();
 function logResp(item, response, correct){   // correct: true/false, or null for predictions
@@ -963,12 +964,19 @@ function wireCheck(boxId, fbId, correctV, rightMsg, hintFn, onRight, learnKey){
     }
   }));
 }
+function shuffleEls(box){
+  const els = [...box.children];
+  for(let i=els.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [els[i],els[j]]=[els[j],els[i]]; }
+  els.forEach(e=>box.appendChild(e));
+}
 function updateEvidence(){
   const el = $("#evidence"); if(!el) return;
   const mcs = Object.values(store.learn.mcFirst);
   const tas = Object.values(store.learn.taFirst);
   const parts = [];
   if(tas.length) parts.push(`final check: ${tas.filter(Boolean).length}/${tas.length} first attempt`);
+  const trs = Object.values(store.learn.taRetry);
+  if(trs.length) parts.push(`retry of missed items: ${trs.filter(Boolean).length}/${trs.length}`);
   if(mcs.length) parts.push(`practice questions: ${mcs.filter(Boolean).length}/${mcs.length} first attempt`);
   if(store.learn.predTotal) parts.push(`predictions matched: ${store.learn.predHits}/${store.learn.predTotal}`);
   parts.push(`challenges completed: ${store.learn.challenges}`);
@@ -1727,6 +1735,7 @@ function qmAsk(){
   $("#qmQ").textContent = item.q;
   $("#qmFb").textContent = "";
   $("#qmOpts").innerHTML = item.opts.map(([t,v],i)=>`<button class="action" data-v="${v}" data-i="${i}">${t}</button>`).join("");
+  shuffleEls($("#qmOpts"));
   $$("#qmOpts button").forEach(b=>b.addEventListener("click", ()=>{
     logResp("interlude_move_"+(qmDone+1), b.textContent, b.dataset.v === "y");
     if(b.dataset.v === "y"){
@@ -2084,8 +2093,8 @@ document.getElementById("ch6").addEventListener("chapter-open", ch6Update);
 /* ============================== CH 8: terminal assessment, takeaways, job aid ============================== */
 const TA_FORMS = {
   ta2: [ {s:0.5, b:0.35, correct:"a"}, {s:0.55, b:-0.35, correct:"c"} ],
-  ta4: [ {floor:6, target:"75%", ratio:3, opts:[2,6,12,18], correct:18},
-         {floor:4, target:"80%", ratio:4, opts:[4,8,12,16], correct:16} ],
+  ta4: [ {floor:6, target:"75%", ratio:3, opts:[6,12,18,24], correct:18},
+         {floor:4, target:"80%", ratio:4, opts:[4,16,20,64], correct:16} ],
 };
 const taState = { form:{ta2:0, ta4:0}, done:{}, first:{} };
 function renderTa2(){
@@ -2124,7 +2133,9 @@ function wireTaItem(id){
     if(String(b.dataset.v) === String(meta.correct())){
       taState.done[id] = true;
       if(first) taState.first[id] = true;
-      store.learn.taFirst[id] = taState.first[id] === true;
+      const ok1 = taState.first[id] === true;
+      if(!(id in store.learn.taFirst)) store.learn.taFirst[id] = ok1;   // first pass: written once, never overwritten
+      else store.learn.taRetry[id] = ok1;                              // retries are kept separately
       b.classList.add("right");
       $$("#"+id+" button").forEach(x=>{ if(x!==b) x.disabled = true; });
       $("#"+id+"fb").innerHTML = meta.right();
@@ -2179,11 +2190,13 @@ $("#taRetry").addEventListener("click", ()=>{
 document.getElementById("ch7").addEventListener("chapter-open", ()=>{
   if($("#ta4").childElementCount) return;
   renderTa2(); renderTa4();
+  ["ta1","ta2","ta3","ta5"].forEach(id=>shuffleEls($("#"+id)));
   ["ta1","ta2","ta3","ta5"].forEach(wireTaItem);
   renderPanelSchema($("#schemaFig2"));
   updateEvidence();
 });
 /* takeaway retrieval prompts */
+$$(".takeaway .mc").forEach(shuffleEls);
 $$(".takeaway .mc button").forEach(b=>b.addEventListener("click", ()=>{
   const ta = b.closest(".takeaway");
   if(ta.classList.contains("answered")) return;
@@ -2231,7 +2244,7 @@ $("#csvBtn").addEventListener("click", () => {
   });
   csv += "\ncondition_points,source,log_R_ratio,log_B_ratio\n";
   store.conditions.forEach(c=>{ csv += `"${c.label}",${c.src},${c.x.toFixed(4)},${c.y.toFixed(4)}\n`; });
-  csv += "\nevent_log_round,event_time_ms,side(0=blue),reinforced\n";
+  csv += "\nevent_log_round,event_time_ms,side(0=Behavior 1; 1=Behavior 2),reinforced\n";
   store.rounds.forEach((rd,i)=>rd.events.forEach(ev=>{ csv += `${i+1},${ev.t},${ev.side},${ev.reinforced}\n`; }));
   csv += "\nmastery_summary,item,attempts,first_attempt_correct,final_correct\n";
   const byItem = {};
@@ -2242,6 +2255,7 @@ $("#csvBtn").addEventListener("click", () => {
   csv += "\nlearning_evidence,key,value\n";
   Object.entries(store.learn.mcFirst).forEach(([k,v])=>{ csv += `practice_first_attempt,${k},${v?1:0}\n`; });
   Object.entries(store.learn.taFirst).forEach(([k,v])=>{ csv += `final_check_first_attempt,${k},${v?1:0}\n`; });
+  Object.entries(store.learn.taRetry).forEach(([k,v])=>{ csv += `final_check_retry,${k},${v?1:0}\n`; });
   csv += `predictions_matched,matched,${store.learn.predHits}\n`;
   csv += `predictions_matched,total,${store.learn.predTotal}\n`;
   csv += `challenges_completed,total,${store.learn.challenges}\n`;
