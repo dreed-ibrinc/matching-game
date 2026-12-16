@@ -543,7 +543,7 @@
   </div>
   <p style="text-align:center"><button class="action primary" id="nxCheck">Check my picks</button></p>
   <p class="readout" id="nxFb" style="margin:8px 4px 0"></p>
-  <p>One loose end: pigeons match almost perfectly, and humans in the lab reliably don't. Are we just worse at this?</p>
+  <p>One loose end: pigeons often undermatch a little too (Baum, 1979), but human lab data run lower and vary far more. Are we just worse at this?</p>
   <div class="continue-row"><button class="continue" id="cont4b" data-open="ch5" disabled>Why humans undermatch →</button></div>
   </div>
 
@@ -596,8 +596,9 @@
     </div>
   </div>
   <div id="ch5punch" hidden>
-    <p><b>Nothing about the species, schedules, or reinforcers changed</b>—only how clearly the environment signaled which schedule was on, and the “insensitivity” vanished. In the real data, sensitivity ran ≤ 0.43 with no stimuli and 0.72–1.88 with observing and naming.</p>
+    <p><b>Nothing about the species, schedules, or reinforcers changed</b>—only how clearly the environment signaled which schedule was on, and the “insensitivity” vanished. In the real data, sensitivity ran ≤ 0.43 with no stimuli and 0.72–1.88 once participants actually observed the stimuli.</p>
     <p>So when a learner seems insensitive to programmed reinforcement, first ask whether the contingencies are discriminable. In this framework, salient signals are worth the difference between <i>s</i> ≈ 0.3 and <i>s</i> ≈ 1.</p>
+    <p class="footnote">The simulation idealizes the study: in Madden and Perone's data, only one of three participants observed the stimuli when observing was optional—the other two did so once identifying the stimulus was required—and this model cannot produce slopes above 1, so it cannot reproduce the overmatching one participant showed (a = 1.88).</p>
   </div>
   <details class="sidedoor">
     <summary>Extra credit · a third-grader's sensitivity jumped 0.25 → 1.08 when one thing changed. What was it? (Reed &amp; Martens, 2008)</summary>
@@ -635,6 +636,7 @@
   <p>Kronfli, Lloveras, and Vollmer (2021) watched four families at home, before and after brief parent training in differential reinforcement—<b>minimize</b> reinforcement of problem behavior, <b>maximize</b> it for appropriate behavior (Vollmer et al., 2020). Sound like your hour with Jay? It should:</p>
   <div class="card">
     <div id="kronPlot"></div>
+    <p class="footnote">Dyad coordinates are approximate—read from the published figure. The fitted function quoted below is the published fit, not a refit of these digitized points.</p>
     <div class="predbox"><b>Parent training changed something. What moved?</b>
       <div class="mc" id="mcKron">
         <button class="action" data-v="s">Sensitivity (slope)</button>
@@ -644,14 +646,14 @@
       </div>
       <p class="readout" id="mcKronfb" style="margin:6px 0 0"></p>
     </div>
-    <p id="kronPooled" hidden>One function describes everything: pooled (all four families fitted together), <span class="readout"><b>y = 0.92x − 0.04, R² = .83</b></span>. Training moved every family <b>along the line</b>, out of Quadrant I toward Quadrant III—the delivered reinforcement ratio changed, and behavior followed it down.</p>
+    <p id="kronPooled" hidden>One function describes the pooled data well: fitted to all four families together, <span class="readout"><b>y = 0.92x − 0.04, R² = .83</b></span>. After training, every family's point moved <b>down and to the left</b>—relatively less reinforcement for problem behavior, and relatively less problem behavior.</p>
   </div>
   <div class="continue-row"><button class="continue" id="contS1" data-pnext disabled>Now break the plan →</button></div>
   </div>
   <div class="page">
   <div class="card">
     <h3>The fidelity sandbox</h3>
-    <p>Name your Round-1 errors like a supervisor would: attending to skin-picking is a <b>commission error</b>, and missing earned smiles for appropriate bids is an <b>omission error</b>. The matching law says what protects the client is the <b>relative</b> delivered rates. Drive the errors and watch the operating point—the dot marking where your program sits on the line—slide along Kronfli et al.'s fitted function:</p>
+    <p>Name your Round-1 errors like a supervisor would: attending to skin-picking is a <b>commission error</b>, and missing earned smiles for appropriate bids is an <b>omission error</b>. The matching law says what protects the client is the <b>relative</b> delivered rates. The starting rates are fixed: perfect delivery would earn appropriate behavior <b>40 reinforcers/hr</b>, and problem behavior runs <b>20 episodes/hr</b>. Drive the errors and watch the operating point—the dot marking where your program sits on the line—slide along Kronfli et al.'s fitted function:</p>
     <div class="ctl"><label for="fdOm">omission errors—earned reinforcers for <b style="color:var(--s1)">appropriate</b> behavior never delivered</label><input type="range" id="fdOm" min="0" max="80" step="1" value="10"><output id="fdOmOut">10%</output></div>
     <div class="ctl"><label for="fdCom">commission errors—<b style="color:var(--s2)">problem</b> episodes that accidentally recruit attention/escape</label><input type="range" id="fdCom" min="0" max="50" step="1" value="5"><output id="fdComOut">5%</output></div>
     <div id="fdPlot" style="margin-top:10px"></div>
@@ -659,16 +661,17 @@
     <p class="readout" id="fdReadout" style="margin:8px 4px 0"></p>
     <div class="challenge" id="chal7"><b>The fidelity-budget challenge.</b> Keep predicted problem behavior at or under <b>10%</b> while running <b>≥ 20% omissions</b> and <b>≥ 5% commissions</b>. Then find where the budget breaks. <a href="#" class="hintlink" data-hint="Try omissions 20–30% with commissions 5–8%; the delivered ratio stays lopsided.">hint</a> <span class="status"></span></div>
     <div class="challenge" id="chal8"><b>The two-roads challenge.</b> Land the operating point on the same spot by two different roads—once leaning on omission errors, once on commission errors. <a href="#" class="hintlink" data-hint="Park the dot somewhere and note the ratio, then rebuild that same ratio leaning on the other slider.">hint</a> <span class="status"></span></div>
-    <p id="fdTwoRoads" hidden>Two roads, same coordinates: starving the appropriate side moves the point the same direction as feeding the problem side, because the model runs on the <b>ratio</b> of the two delivered rates—raise or lower either one and you can land anywhere on the line.</p>
-    <p id="fdPunch" hidden><b>Kronfli et al. land in the same place:</b> keep the appropriate response the better deal. No plan runs at 100% fidelity, and it doesn't have to: errors are survivable while the delivered ratio stays lopsided. Hold it near <b>10:1</b> and predicted problem behavior stays around 10% or less.</p>
+    <p id="fdTwoRoads" hidden>Two roads, same coordinates: starving the appropriate side moves the point the same direction as feeding the problem side, because the model runs on the <b>ratio</b> of the two delivered rates—raise or lower either one and you can land anywhere on the line. One caution from the lab: the equation is also silent on <i>overall</i> rate—in pigeons, sensitivity and total responding both fell as the overall reinforcer rate fell (Alsop &amp; Elliffe, 1988)—so thin schedules carry costs this model does not show.</p>
+    <div class="predbox" id="fdExper" hidden><b>What the experiments say.</b> The model treats these two roads as equal. People and clients may not: St. Peter Pipkin, Vollmer, and Sloman (2010) found that reinforcing problem behavior did more harm than failing to reinforce appropriate behavior alone, and that the order of conditions mattered. Jones and St. Peter (2022) found that interval-based DRA was not consistently effective at 80% integrity. Use this sandbox to think about ratios, not to set a fidelity target.</div>
+    <p id="fdPunch" hidden><b>Keep the appropriate response the better deal.</b> No plan runs at 100% fidelity, and it doesn't have to: the model predicts that some error is tolerable while the delivered ratio stays lopsided. Hold it near <b>10:1</b> and predicted problem behavior stays around 10% or less—our calculation from the pooled line, not a finding of Kronfli et al.</p>
   </div>
-  <p><b>The habit, in one line:</b> payoffs move <b>position</b> (this chapter), discriminability moves <b>slope</b> (Chapter 5), effort and context move <b>height</b> (the extra-credit files, and Jay's effort toggle next). Read a matching plot that way and it works like an instrument panel:</p>
+  <p><b>The habit, in one line—a first question, not a rule:</b> payoffs usually move <b>position</b> (this chapter), discriminability usually moves <b>slope</b> (Chapter 5), effort and context usually move <b>height</b> (the extra-credit files, and Jay's effort toggle next). Ask it first, then let the data overrule it—Andy's case in Chapter 5 is the worked exception. Read a matching plot that way and it works like an instrument panel:</p>
   <div id="schemaFig" style="margin:10px 0"></div>
   <details class="sidedoor">
     <summary>Extra credit · NFL coaches obey the law too—but game situations move only ONE parameter. Which? (Critchfield, Meeks, &amp; Stilling, 2014)</summary>
     <div class="inner">
   <div class="card">
-    <p>No laboratory at all: an entire NFL season, where <b style="color:var(--s1)">passing</b> and <b style="color:var(--s2)">rushing</b> are the two responses and yards are the smiles. Game situations moved <b>bias only, never sensitivity</b>—a large, statistically reliable effect on bias, and none on sensitivity. Pick a situation and watch what moves:</p>
+    <p>No laboratory at all: an entire NFL season, where <b style="color:var(--s1)">passing</b> and <b style="color:var(--s2)">rushing</b> are the two responses and yards are the smiles. Game situations produced a large, statistically reliable change in <b>bias</b>, with no reliable change detected in sensitivity (fitted slopes ran 0.30–0.53). Pick a situation and watch what moves:</p>
     <div id="cmsChips"></div>
     <div id="cmsPlot" style="margin-top:8px"></div>
     <div id="cmsLadder" style="margin-top:14px"></div>
@@ -689,6 +692,7 @@
   <h2>7 · Back to Jay: winning the matching game</h2>
   <div class="page">
   <p>Now switch chairs: you set the contingencies, and the simulated client below allocates behavior by the matching equation (<i>s</i> = 0.8), just like the children in Borrero et al. (2010). Skin-picking is dramatic, so it recruits attention fast and every time; appropriate bids are quiet and easy to miss.</p>
+  <p><b>Notice the switch.</b> In your session, your attention was the <b>behavior</b> (B) and Jay's smiles were the <b>reinforcer</b> (R). Now Jay's responding is B, and <i>your attention</i> is R.</p>
   <p>One rule from real practice makes this hard: <b>skin-picking can't go on extinction.</b> It isn't safe to ignore, so attention for it has a floor.</p>
   <p class="footnote">Credentialing again: BCBAs® must "design and evaluate differential reinforcement procedures with and without extinction" (<a href="https://www.bacb.com/wp-content/uploads/2022/01/BCBA-6th-Edition-Test-Content-Outline-240903-a.pdf" target="_blank" rel="noopener">G.2</a>), and RBTs® must "implement differential reinforcement procedures" (<a href="https://www.bacb.com/wp-content/uploads/2023/12/RBT-3rd-Edition-Test-Content-Outline-240903-a.pdf" target="_blank" rel="noopener">D.3</a>). The matching law is the principle underneath: differential reinforcement shifts behavior along the matching plot, with or without extinction.</p>
   <div class="continue-row"><button class="continue" data-pnext>Do the math first →</button></div>
@@ -836,7 +840,7 @@
         <button class="action" data-v="x">eliminating commission errors only</button>
       </div>
     </div>
-    <p class="ta-body">Omission and commission errors are survivable while the delivered ratio still strongly favors appropriate behavior, and costly when they erode it (Kronfli et al., 2021; Vollmer et al., 2020). Remember Round 1: nobody chooses to reinforce skin-picking; allocation drifts there.</p>
+    <p class="ta-body">In this model, omission and commission errors are tolerable while the delivered ratio still strongly favors appropriate behavior, and costly when they erode it (Kronfli et al., 2021; Vollmer et al., 2020). Experiments suggest commission errors deserve extra caution (St. Peter Pipkin et al., 2010). Remember Round 1: nobody chooses to reinforce skin-picking; allocation drifts there.</p>
   </div>
   <div class="takeaway" data-corr="r">
     <b>5 · DRA is applied matching, and you need the logic, not the algebra.</b>
@@ -859,23 +863,26 @@
   <ul class="footnote">
     <li>Jay is fictional and “smiles” stand in for points; the schedules, changeover delay, and analyses follow the lab procedures (Klapes et al., 2020), compressed from nine conc RI RI pairs over ~37 min to four short rounds (60, 45, 45, and 45 s). One visible departure: our changeover delay locks both buttons for 1.5 s, where the lab COD lets responding continue and merely withholds reinforcement after a switch.</li>
     <li>If you play all four rounds, the Ch. 3 equation is fitted to <b>your data alone</b>; the “digital twin” appears only as a labeled comparison line (s = 0.67). If you skip the rounds, the twin—a GME responder (s ≈ 0.67, your observed bias)—plays instead, and the fitted parameters are the twin's: a model of a typical responder, not a measurement of you.</li>
-    <li>Ch. 5 simulates the Davison–Jenkins (1985) discriminability model with d chosen to reproduce Madden &amp; Perone's (1999) qualitative result; their study had 3 participants, months of sessions, and stability criteria.</li>
+    <li>Ch. 5 simulates the Davison–Jenkins (1985) discriminability model with d chosen to reproduce Madden &amp; Perone's (1999) qualitative result; their study had 3 participants, months of sessions, and stability criteria. The simulation also idealizes: only 1 of 3 participants observed when observing was optional, and the model cannot produce slopes above 1 (one participant showed a = 1.88).</li>
     <li>Jay in Ch. 7 is a GME agent with fixed s = 0.8 and textbook parameter mappings (hyperbolic delay discounting, effort → bias); real clients require real functional assessment.</li>
     <li>Ch. 6's case-file parameters are the published fitted values (Reed &amp; Martens, 2008; Critchfield et al., 2014; Kronfli et al., 2021); values read from figures (NFL situations; dyad coordinates) are approximate.</li>
-    <li>The fidelity sandbox predicts allocation from Kronfli et al.'s pooled fitted function with fixed baseline rates and a static problem-episode rate—a theoretical demonstration of the relative-rate principle, not a clinical calculator.</li>
+    <li>The fidelity sandbox predicts allocation from Kronfli et al.'s pooled fitted function with fixed baseline rates (40 earned reinforcers/hr for appropriate behavior; 20 problem episodes/hr). Those starting rates are held fixed: in practice, a change in behavior could change how much reinforcement is delivered, which could change behavior again—the sandbox does not model that loop, so its predictions depend on the starting rates. Settings beyond |log ratio| ≈ 1.15 extrapolate past the plotted Kronfli et al. data, and the sandbox flags this. A theoretical demonstration of the relative-rate principle, not a clinical calculator.</li>
     <li>Browser timing is ~±10 ms; no stability criteria were applied to your data.</li>
     <li>Accessibility: chapters are slides (arrow keys move between visited chapters; reduced motion honored); a live region announces rounds, smiles, and chapter changes; every chart carries a text description, and its numbers appear in visible tables and readouts. The rounds are pointer-driven by design (pointer travel is the changeover cost), so screen-reader users reach every concept via the skip paths and the digital twin—a real trade-off, disclosed.</li>
   </ul>
 
   <h3>Sources</h3>
   <div class="refs">
+    <p>Alsop, B., &amp; Elliffe, D. (1988). Concurrent-schedule performance: Effects of relative and overall reinforcer rate. <i>JEAB, 49</i>, 21–36.</p>
     <p>Athens, E. S., &amp; Vollmer, T. R. (2010). An investigation of differential reinforcement of alternative behavior without extinction. <i>JABA, 43</i>, 569–589.</p>
     <p>Baum, W. M. (1974). On two types of deviation from the matching law: Bias and undermatching. <i>JEAB, 22</i>, 231–242.</p>
+    <p>Baum, W. M. (1979). Matching, undermatching, and overmatching in studies of choice. <i>JEAB, 32</i>, 269–281.</p>
     <p>Borrero, C. S. W., et al. (2010). Concurrent reinforcement schedules for problem behavior and appropriate behavior. <i>JEAB, 93</i>, 455–469.</p>
     <p>Critchfield, T. S., Meeks, E., &amp; Stilling, S. T. (2014). Explanatory flexibility of the matching law: Situational bias interactions in football play selection. <i>The Psychological Record, 64</i>, 371–380.</p>
     <p>Critchfield, T. S., &amp; Reed, D. D. (2009). What are we doing when we translate from quantitative models? <i>The Behavior Analyst, 32</i>, 339–362.</p>
     <p>Davison, M., &amp; Jenkins, P. E. (1985). Stimulus discriminability, contingency discriminability, and schedule performance. <i>Animal Learning &amp; Behavior, 13</i>, 77–84.</p>
     <p>Herrnstein, R. J. (1961). Relative and absolute strength of response as a function of frequency of reinforcement. <i>JEAB, 4</i>, 267–272.</p>
+    <p>Jones, S. H., &amp; St. Peter, C. C. (2022). Nominally acceptable integrity failures negatively affect interventions involving intermittent reinforcement. <i>JABA, 55</i>, 1109–1123.</p>
     <p>Klapes, B., Calvin, O. L., &amp; McDowell, J. J. (2020). A discriminated rapid-acquisition laboratory procedure for human continuous choice. <i>JEAB, 114</i>, 142–159.</p>
     <p>Kollins, S. H., Newland, M. C., &amp; Critchfield, T. S. (1997). Human sensitivity to reinforcement in operant choice: How much do consequences matter? <i>Psychonomic Bulletin &amp; Review, 4</i>, 208–220.</p>
     <p>Kronfli, F. R., Lloveras, L. A., &amp; Vollmer, T. R. (2021). Applications of the matching law to observe shifts in problem behavior: A proof-of-concept study. <i>Behavioral Interventions, 36</i>, 764–777.</p>
@@ -886,6 +893,7 @@
     <p>Reed, D. D., &amp; Kaplan, B. A. (2011). The matching law: A tutorial for practitioners. <i>Behavior Analysis in Practice, 4</i>(2), 15–24.</p>
     <p>Reed, D. D., &amp; Martens, B. K. (2008). Sensitivity and bias under conditions of equal and unequal academic difficulty. <i>JABA, 41</i>, 39–52.</p>
     <p>Reed, D. D., Critchfield, T. S., &amp; Martens, B. K. (2006). The generalized matching law in elite sport competition: Football play calling as operant choice. <i>JABA, 39</i>, 281–297.</p>
+    <p>St. Peter Pipkin, C., Vollmer, T. R., &amp; Sloman, K. N. (2010). Effects of treatment integrity failures during differential reinforcement of alternative behavior: A translational model. <i>JABA, 43</i>, 47–70.</p>
     <p>Stilling, S. T., &amp; Critchfield, T. S. (2010). The matching relation and situation-specific bias modulation in professional football play selection. <i>JEAB, 93</i>, 435–452.</p>
     <p>Vollmer, T. R., Peters, K. P., Kronfli, F. R., Lloveras, L. A., &amp; Ibañez, V. F. (2020). On the definition of differential reinforcement of alternative behavior. <i>JABA, 53</i>, 1299–1303.</p>
   </div>
@@ -1656,7 +1664,7 @@ $("#fitBtn").addEventListener("click", () => {
     }
   }
   if(s < 0.9) interp += `<b>s = ${fmt(s)} &lt; 1: undermatching.</b> ${mine?"Your behavior":"The twin's behavior"} shifted less than reinforcement did—the standard human lab result (typical s ≈ 0.7; Kollins et al., 1997).`;
-  else if(s <= 1.1) interp += `<b>s = ${fmt(s)} ≈ 1: strict matching.</b> Allocation moved essentially one-for-one with reinforcement—pigeon-grade sensitivity.`;
+  else if(s <= 1.1) interp += `<b>s = ${fmt(s)} ≈ 1: strict matching.</b> Allocation moved essentially one-for-one with reinforcement.`;
   else interp += `<b>s = ${fmt(s)} &gt; 1: overmatching.</b> Behavior over-committed to whichever side was richer—rare in the lab without special stimuli (see Chapter 5).`;
   const p2 = Math.abs(b) < 0.05
     ? `<b>log b ≈ 0: no systematic bias</b>—nothing besides reinforcement rate pulled ${mine?"you":"the twin"} toward either behavior.`
@@ -2308,11 +2316,11 @@ $("#jobAidBtn").addEventListener("click", ()=>{
 ${schemaSvgStatic()}
 <ol>
 <li class="q">What changed between conditions?</li>
-<li class="q">Which parameter moved—position (delivered payoffs), slope (discriminability), or height (effort, quality, context)?</li>
+<li class="q">Which parameter moved—position (delivered payoffs), slope (often discriminability), or height (often effort, quality, context)? A first question, not a rule: in Reed &amp; Martens (2008), an effort manipulation moved a slope.</li>
 <li class="q">What does that implicate clinically?</li>
 </ol>
 <p><b>The prescription arithmetic:</b> target behavior share → behavior ratio → the same attention ratio, anchored to the rate you cannot reduce. (80% appropriate = 4:1 ⇒ appropriate behavior needs 4× the problem behavior's reinforcement.)</p>
-<p><b>Fidelity rule of thumb:</b> hold the delivered reinforcement ratio near <b>10:1</b> in favor of appropriate behavior and predicted problem behavior stays near 10% (Kronfli, Lloveras, &amp; Vollmer, 2021). Errors are survivable while the ratio stays lopsided.</p>
+<p><b>Fidelity, in this model:</b> a 10:1 delivered ratio predicts about 10% problem behavior (our calculation from Kronfli et al.'s, 2021, pooled line). Experiments show commission errors can do more harm than the model predicts (St. Peter Pipkin et al., 2010). Do not use this as a fidelity target.</p>
 <p><b>Before concluding a learner is "insensitive":</b> ask whether the contingencies are discriminable (Madden &amp; Perone, 1999).</p>
 <p><b>Credential anchors:</b> BCBA® B.23 (interpret response allocation) · BCBA® G.2 and RBT® D.3 (differential reinforcement, with/without extinction).</p>
 <footer>From <i>The Matching Game</i>, an interactive companion to Reed &amp; Kaplan (2011). Print or save as PDF.</footer>
@@ -2389,7 +2397,7 @@ const RM = {
   Gina: { e1:{s:0.91, b:-0.05, vac:99.2}, e2:{s:1.06, b:0.24, vac:93.6},
     note:`<b>The textbook case.</b> Gina's sensitivity barely moved (0.91 → 1.06) but her bias jumped from ≈0 to <b>+0.24</b>—at equal reinforcement she now completes about 10<sup>0.24</sup> ≈ 1.7× as many easy-blue problems as difficult-orange ones. The reinforcement schedules didn't change; the <i>cost of responding</i> did, and log b is where that cost shows up.` },
   Andy: { e1:{s:0.25, b:-0.03, vac:92.1}, e2:{s:1.08, b:0.21, vac:97.3},
-    note:`<b>The wrinkle.</b> In Experiment 1 Andy switched workstations after nearly every problem—his s of 0.25 read as indifference to the schedules. Make one stack difficult and his sensitivity leapt to <b>1.08</b> alongside a +0.21 bias. When the alternatives became <i>discriminable</i>, sensitivity appeared—the same effect you ran in Chapter 5, this time in a third-grader.` },
+    note:`<b>The wrinkle.</b> In Experiment 1 Andy switched workstations after nearly every problem—his s of 0.25 read as indifference to the schedules, and the published account points to that switching strategy (the schedules were signaled throughout). Make one stack difficult and his sensitivity leapt to <b>1.08</b> alongside a +0.21 bias. Discriminability is one possible account—at the difficult station, responding tracked the reinforcement signal—so read a low s as a question about the environment before it's a verdict on the learner.` },
   Nate: { e1:{s:1.12, b:-0.12, vac:90.2}, e2:{s:0.80, b:0.70, vac:99.1},
     note:`<b>The extreme case.</b> Nate stayed sensitive (1.12 → 0.80, still in the typical human range) but acquired a bias of <b>+0.70</b>—at equal reinforcement he'd complete 10<sup>0.70</sup> ≈ <b>5×</b> more easy problems than difficult ones. If you programmed "equal reinforcement" for this student and wondered why responding wasn't equal, the bias parameter is your answer.` },
 };
@@ -2416,9 +2424,9 @@ const CMS = [
   {key:"ds", group:"Down × yards needed", label:"1st/2nd down · short (1–4 yd)", s:0.33, b:-0.28,
    note:`Short yardage on an early down: rushing almost always covers it with little turnover risk. Teams call 10<sup>0.28</sup> ≈ 1.9× more rushes than the yardage payoffs alone predict: a <b>rushing bias</b>, right where football wisdom says it should be. The equation gives it a size.`},
   {key:"dl", group:"Down × yards needed", label:"1st/2nd down · long (≥7 yd)", s:0.27, b:-0.04,
-   note:`Early down but long yardage: the rushing bias evaporates (log b ≈ −0.04). Down and distance combine <i>additively</i> to set the height of the line—the slope stays put.`},
+   note:`Early down but long yardage: the rushing bias evaporates (log b ≈ −0.04). Down and distance combine <i>additively</i> to set the height of the line—with no reliable change in the slope.`},
   {key:"ts", group:"Down × yards needed", label:"3rd down · short", s:0.29, b:0.03,
-   note:`Third-and-short: essentially unbiased play calling (log b ≈ +0.03). The payoff-tracking slope is the same ~0.3 it is everywhere else.`},
+   note:`Third-and-short: essentially unbiased play calling (log b ≈ +0.03). The payoff-tracking slope shows no reliable situational change.`},
   {key:"tl", group:"Down × yards needed", label:"3rd down · long", s:0.38, b:0.42,
    note:`Third-and-long: the biggest bias in the dataset—10<sup>0.42</sup> ≈ 2.6× more passes than yardage payoffs predict. When only a big gain will do, teams accept passing's risk. Bias tracked relative turnover risk closely across situations (r = −.81, a strong negative relationship)—risk behaves like <i>punishment</i>, and it lands in log b.`},
   {key:"w1", group:"Score × time remaining", label:"winning · 1st half", s:0.31, b:-0.02,
@@ -2444,7 +2452,7 @@ function renderCmsChips(){
 function renderCmsLadder(){
   const W=640, H=320, x0=250, x1=W-36, rh=26;
   const sx = scaleFactory(-0.4,0.55,x0,x1);
-  let s = svgOpen(W,H, "Bias ladder by game situation: " + CMS.map(c=>`${c.label}: log b ${fmt(c.b)}`).join("; ") + ". Sensitivity stayed near 0.3 throughout.");
+  let s = svgOpen(W,H, "Bias ladder by game situation: " + CMS.map(c=>`${c.label}: log b ${fmt(c.b)}`).join("; ") + ". No reliable sensitivity differences were detected across situations.");
   s += `<line x1="${sx(0)}" y1="20" x2="${sx(0)}" y2="${H-52}" stroke="var(--axis)" stroke-width="1.5"/>`;
   s += `<text class="plain-label" x="${sx(0)-8}" y="16" text-anchor="end">← rushing bias</text>`;
   s += `<text class="plain-label" x="${sx(0)+8}" y="16">passing bias →</text>`;
@@ -2462,7 +2470,7 @@ function renderCmsLadder(){
     s += `<circle cx="${sx(c.b)}" cy="${y}" r="${sel?8:6}" fill="${col}" ${sel?'stroke="var(--ink)" stroke-width="2.5"':'stroke="var(--surface)" stroke-width="2"'}><title>${c.label}: log b = ${fmt(c.b)}, a = ${fmt(c.s)}</title></circle>`;
     y += rh;
   });
-  s += `<text class="axis-label" x="${W/2}" y="${H-14}" text-anchor="middle">fitted bias (log b) by situation—sensitivity stayed ≈ 0.3 throughout (n.s.)</text>`;
+  s += `<text class="axis-label" x="${W/2}" y="${H-14}" text-anchor="middle">fitted bias (log b) by situation—no reliable sensitivity differences (slopes 0.30–0.53)</text>`;
   s += `</svg>`;
   $("#cmsLadder").innerHTML = s;
 }
@@ -2524,7 +2532,7 @@ function kronAxes(W,H,m,D,sx,sy,xlab,ylab){
 function renderKronPlot(){
   const W=640, H=470, m={l:70,r:22,t:18,b:70}, D=1.25;
   const sx = scaleFactory(-D,D,m.l,W-m.r), sy = scaleFactory(-D,D,H-m.b,m.t);
-  let s = svgOpen(W,H, "Four parent-child dyads plotted before and after parent training: every pair of points moves down along the pooled matching line, out of Quadrant 1 (problem behavior winning) toward Quadrant 3 (appropriate behavior winning).");
+  let s = svgOpen(W,H, "Four parent-child dyads plotted before and after parent training: every pair of points moves down and to the left—relatively less reinforcement for problem behavior and relatively less problem behavior after training.");
   s += `<defs><marker id="kArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/></marker></defs>`;
   s += kronAxes(W,H,m,D,sx,sy,"log (Reinforced problem / Reinforced appropriate)","log (Problem / Appropriate behavior)");
   KRON_DYADS.forEach(d=>{
@@ -2583,7 +2591,8 @@ function fdUpdate(){
       : " The point moved <b>left</b>—problem behavior's share of the attention shrank—and predicted behavior fell with it.";
   }
   fdUpdate.prevX = x;
-  $("#fdReadout").innerHTML = `Delivered per hour—appropriate: <b style="color:var(--s1)">${fmt(Ra,1)}</b>; problem: <b style="color:var(--s2)">${fmt(Rp,1)}</b>. Delivered ratio <b>${ratioTxt}</b> in favor of appropriate → predicted problem behavior <b>${pct(pProb)}</b>.${moveTxt}`;
+  const extrap = Math.abs(x) > 1.15 ? ` <b>Beyond the plotted Kronfli et al. data</b>—the line is extrapolating here.` : "";
+  $("#fdReadout").innerHTML = `Delivered per hour—appropriate: <b style="color:var(--s1)">${fmt(Ra,1)}</b>; problem: <b style="color:var(--s2)">${fmt(Rp,1)}</b>. Delivered ratio <b>${ratioTxt}</b> in favor of appropriate → predicted problem behavior <b>${pct(pProb)}</b>.${moveTxt}${extrap}`;
   const win = pProb <= 0.10 && o >= 20 && c >= 5;
   const el = $("#chal7");
   if(win && !el.classList.contains("done")){
@@ -2603,9 +2612,10 @@ function fdUpdate(){
         el8.classList.add("done");
         $(".status", el8).innerHTML = ` <span class="badge-done">✓ same coordinates, different errors</span>`;
         $("#fdTwoRoads").hidden = false;
+        $("#fdExper").hidden = false;
         logResp("challenge_two_roads", `o=${o}%, c=${c}% matched a prior x`, true);
         store.learn.challenges++;
-        announce("Two roads challenge complete. " + $("#fdTwoRoads").textContent);
+        announce("Two roads challenge complete. " + $("#fdTwoRoads").textContent + " " + $("#fdExper").textContent);
         break;
       }
     }
@@ -2634,10 +2644,10 @@ document.getElementById("ch5").addEventListener("chapter-open", () => {
   renderRmCase("Gina");
 });
 wireCheck("mcKron", "mcKronfb", "pos",
-  `Right: pre and post sit on the <b>same line</b>—same slope, same height—but every family slid down it. The delivered reinforcement ratio changed, and position followed.`,
-  v => v==="s" ? "Compare the tilt: pre and post points share one fitted line. The slope didn't move."
-     : v==="b" ? "Same height too—the pooled line fits both observations. The points moved ALONG it."
-     : "Too lawful for noise: one function carries an R² of .83 across all eight points.",
+  `Right: one line describes the pooled data well, and every family moved down it—the delivered reinforcement ratio changed, and position followed. (Four pre–post pairs are too few to rule out some change in height as well.)`,
+  v => v==="s" ? "One published line describes both phases—no slope change is needed to explain the drop."
+     : v==="b" ? "Possible, and four pairs cannot rule it out. But the clearest change is in the reinforcement ratio itself: the points moved left."
+     : "Too lawful for noise: the published pooled fit carries an R² of .83.",
   ()=>{ $("#kronPooled").hidden = false; $("#contS1").disabled = false; }, "kron_param");
 function renderPanelSchema(el){
   if(!el) return;
@@ -2686,6 +2696,9 @@ if(REVIEWER){
   $("#ch5app").hidden = false;
   $("#ch5punch").hidden = false;
   $("#kronPooled").hidden = false;
+  $("#fdTwoRoads").hidden = false;
+  $("#fdExper").hidden = false;
+  $("#fdPunch").hidden = false;
   ch6stage = 2;
   $("#mcQ2").hidden = false;
   $("#mcPunch").hidden = false;
