@@ -24,7 +24,7 @@ A static PDF walkthrough ([`static-fallback.pdf`](static-fallback.pdf)) accompan
 
 A written summary (the version of record) is under review at *Behavior Analysis in Practice*; citation details will appear here when available. Until then, cite the archived software release:
 
-> Reed, D. D. (2026). *The Matching Game: A playable introduction to the generalized matching law* (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060129
+> Reed, D. D. (2026). *The Matching Game: A playable introduction to the generalized matching law* (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25361533
 
 GitHub's "Cite this repository" button (powered by `CITATION.cff`) always reflects the current release.
 

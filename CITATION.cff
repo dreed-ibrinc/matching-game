@@ -12,7 +12,7 @@ date-released: 2026-12-17
 license: CC-BY-NC-ND-4.0
 repository-code: "https://github.com/dreed-ibrinc/matching-game"
 url: "https://dreed-ibrinc.github.io/matching-game/"
-doi: 10.5281/zenodo.25060129  # concept DOI; replaced with the v0.9.1 version DOI once Zenodo mints it
+doi: 10.5281/zenodo.25361533
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25060129
