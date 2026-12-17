@@ -7,12 +7,12 @@ authors:
     given-names: "Derek D."
     affiliation: "Institutes for Behavior Resources, Inc."
     orcid: "https://orcid.org/0000-0002-5854-3425"
-version: 0.9.0
-date-released: 2026-12-10
+version: 0.9.1
+date-released: 2026-12-17
 license: CC-BY-NC-ND-4.0
 repository-code: "https://github.com/dreed-ibrinc/matching-game"
 url: "https://dreed-ibrinc.github.io/matching-game/"
-doi: 10.5281/zenodo.25060130
+doi: 10.5281/zenodo.25060129  # concept DOI; replaced with the v0.9.1 version DOI once Zenodo mints it
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25060129
@@ -25,4 +25,4 @@ keywords:
   - interactive tutorial
   - translation
   - treatment integrity
-abstract: "An interactive, single-file tutorial teaching the generalized matching law to behavior analysts, prepared for the Behavior Analysis in Practice special collection 'Beyond the Static Article.' Readers generate their own concurrent-schedule data, fit the generalized matching equation to their own behavior, apply the model to published clinical and naturalistic datasets, and leave with an exportable record of first-attempt mastery. Collects no data; runs entirely in the browser."
+abstract: "An interactive, single-file tutorial teaching the generalized matching law to behavior analysts, prepared for the Behavior Analysis in Practice special collection 'Beyond the Static Article.' Readers generate their own concurrent-schedule data, fit the generalized matching equation to their own behavior, apply the model to published clinical and naturalistic datasets, and leave with an exportable record of first-attempt performance. Collects no data; runs entirely in the browser."

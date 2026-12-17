@@ -302,7 +302,7 @@
 <!-- ============================ CH 0 ============================ -->
 <section class="chapter open" id="ch0">
   <div class="page">
-  <p class="kicker">A playable tutorial · 20 minutes if you sprint, an evening if you play · prototype</p>
+  <p class="kicker">A playable tutorial · 20 minutes if you sprint, an evening if you play · v0.9.1 · CC BY-NC-ND 4.0</p>
   <h1>The Matching Game</h1>
   <p class="lede">Behavior analysis has a law—quantitative, replicated across species for sixty years—for how organisms divide their behavior among options. It applies to your clients. It also applies to you.</p>
   <p class="lede">So before any equations: a session. You're the therapist.</p>
@@ -897,7 +897,9 @@
     <p>Stilling, S. T., &amp; Critchfield, T. S. (2010). The matching relation and situation-specific bias modulation in professional football play selection. <i>JEAB, 93</i>, 435–452.</p>
     <p>Vollmer, T. R., Peters, K. P., Kronfli, F. R., Lloveras, L. A., &amp; Ibañez, V. F. (2020). On the definition of differential reinforcement of alternative behavior. <i>JABA, 53</i>, 1299–1303.</p>
   </div>
-  <p class="footnote" style="margin-top:22px">Prototype for the <i>Behavior Analysis in Practice</i> special collection “Beyond the Static Article.” Single file, no dependencies, no data collection. © Derek D. Reed—draft, not for distribution.</p>
+  <h3>AI disclosure</h3>
+  <p class="footnote">Large language models (Anthropic Claude) were used throughout development: to implement this page’s code under the first author’s direction, to draft technical prose subsequently revised by the authors, and to run structured formative evaluation (instructional-design critiques and a completion-time simulation) treated as design input, not as human data. All parameter values, source attributions, and final text were verified by and are the responsibility of the authors. This page collects no data and makes no runtime AI calls.</p>
+  <p class="footnote" style="margin-top:22px">Prepared for the <i>Behavior Analysis in Practice</i> special collection “Beyond the Static Article.” Single file, no dependencies, no data collection. Version 0.9.1 · © 2026 Derek D. Reed · CC BY-NC-ND 4.0.<br>How to cite: Reed, D. D. (2026). <i>The Matching Game: A playable introduction to the generalized matching law</i> (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060129</p>
   </div>
 
 </section>
@@ -2323,7 +2325,7 @@ ${schemaSvgStatic()}
 <p><b>Fidelity, in this model:</b> a 10:1 delivered ratio predicts about 10% problem behavior (our calculation from Kronfli et al.'s, 2021, pooled line). Experiments show commission errors can do more harm than the model predicts (St. Peter Pipkin et al., 2010). Do not use this as a fidelity target.</p>
 <p><b>Before concluding a learner is "insensitive":</b> ask whether the contingencies are discriminable (Madden &amp; Perone, 1999).</p>
 <p><b>Credential anchors:</b> BCBA® B.23 (interpret response allocation) · BCBA® G.2 and RBT® D.3 (differential reinforcement, with/without extinction).</p>
-<footer>From <i>The Matching Game</i>, an interactive companion to Reed &amp; Kaplan (2011). Print or save as PDF.</footer>
+<footer>From <i>The Matching Game</i>, an interactive companion to Reed &amp; Kaplan (2011). Print or save as PDF.<br>Cite: Reed, D. D. (2026). The Matching Game: A playable introduction to the generalized matching law (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060129</footer>
 </body></html>`;
   window.open(URL.createObjectURL(new Blob([html], {type:"text/html"})));
 });
@@ -2351,6 +2353,7 @@ $("#csvBtn").addEventListener("click", () => {
   csv += `predictions_matched,matched,${store.learn.predHits}\n`;
   csv += `predictions_matched,total,${store.learn.predTotal}\n`;
   csv += `challenges_completed,total,${store.learn.challenges}\n`;
+  csv += `\ncitation,"Reed, D. D. (2026). The Matching Game: A playable introduction to the generalized matching law (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060129"\n`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
   a.download = "matching-game-data.csv";

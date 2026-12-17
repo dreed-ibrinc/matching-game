@@ -8,11 +8,11 @@
 
 ## What this is
 
-An interactive tutorial prepared for the *Behavior Analysis in Practice* special collection "Beyond the Static Article." You spend sixty seconds earning smiles on concurrent random-interval schedules, watch your own behavior land on the matching line, then work through sensitivity, bias, discriminability, published clinical datasets, and a treatment-fidelity sandbox — and leave with an exportable record of your first-attempt mastery. Every equation is felt as behavior before it is seen as algebra.
+An interactive tutorial prepared for the *Behavior Analysis in Practice* special collection "Beyond the Static Article." You spend sixty seconds earning smiles on concurrent random-interval schedules, watch your own behavior land on the matching line, then work through sensitivity, bias, discriminability, published clinical datasets, and a treatment-fidelity sandbox — and leave with an exportable record of your first-attempt performance. Every equation is felt as behavior before it is seen as algebra.
 
 - **Time:** roughly 30–50 minutes for a careful pass; about 20 at a sprint.
 - **Requirements:** a modern browser and a pointer (mouse, trackpad, or touch). No install, no account.
-- **Privacy:** the page collects no data and makes no network calls. Nothing you do leaves your browser. The optional CSV export saves your own responses to your own device, for your own use (for example, showing a supervisor your mastery evidence).
+- **Privacy:** the page collects no data and makes no network calls. Nothing you do leaves your browser. The optional CSV export saves your own responses to your own device, for your own use (for example, showing a supervisor your first-attempt record).
 - **Accessibility:** screen-reader announcements, reduced-motion support, light/dark themes, and keyboard paths for all instructional content (the operant rounds themselves require a pointer; a disclosed trade-off, with skip paths provided).
 - **Reviewer mode:** append `?reviewer=1` to the URL for a stacked, fully unlocked view that exposes all content and simulation parameters.
 
@@ -24,7 +24,7 @@ A static PDF walkthrough ([`static-fallback.pdf`](static-fallback.pdf)) accompan
 
 A written summary (the version of record) is under review at *Behavior Analysis in Practice*; citation details will appear here when available. Until then, cite the archived software release:
 
-> Reed, D. D. (2026). *The Matching Game: A playable introduction to the generalized matching law* (Version 0.9.0) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060130
+> Reed, D. D. (2026). *The Matching Game: A playable introduction to the generalized matching law* (Version 0.9.1) [Interactive tutorial]. Zenodo. https://doi.org/10.5281/zenodo.25060129
 
 GitHub's "Cite this repository" button (powered by `CITATION.cff`) always reflects the current release.
 
